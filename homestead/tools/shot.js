@@ -1,5 +1,5 @@
 // Plays the game in a headless browser, checks the main systems and saves screenshots. usage: node shot.js <outdir>
-const { chromium } = require('playwright');
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const path = require('path');
 (async () => {
   const out = process.argv[2], b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1280, height: 760 } }), errs = [];
@@ -7,20 +7,26 @@ const path = require('path');
   p.on('console', m => m.type() === 'error' && errs.push(m.text()));
   await p.goto('file://' + path.resolve(__dirname, '../index.html'));
   await p.click('[data-month="3"]'); await p.waitForTimeout(500);
+  // without a graphics card frames are slow, so waits are on results, not on the clock
+  const until = fn => p.waitForFunction(fn, null, { timeout: 280000, polling: 250 });
+  const low = v => p.evaluate(v => H.view.setLow(v), v);
+  await p.evaluate(() => { H.view.chosen = true; }); // keep high quality for the pictures
   const shot = n => p.screenshot({ path: `${out}/${n}.png` });
-  const hold = async (label, ms) => {
+  const hold = async (label, done) => {
     const i = await p.evaluate(label => { const b = [...document.querySelectorAll('#tasks .task')].findIndex(e => e.textContent.includes(label)); return b; }, label);
     if (i < 0) throw new Error('no task ' + label + ' in: ' + await p.textContent('#tasks'));
-    await p.keyboard.press('Digit' + (i + 1)); await p.keyboard.down('Space'); await p.waitForTimeout(ms); await p.keyboard.up('Space'); await p.waitForTimeout(150);
+    await p.keyboard.press('Digit' + (i + 1)); await p.keyboard.down('Space'); await until(done); await p.keyboard.up('Space'); await p.waitForTimeout(150);
   };
   // chop a tree with the keys held, and watch it
   await p.evaluate(() => { const S = H.S; S.x = 72.5; S.y = 120.5; H.setThing(73, 120, { t: 'tree', sp: 'maple' }); });
   await p.waitForTimeout(300);
   await p.keyboard.down('Digit1'); await p.keyboard.up('Digit1');
-  await p.keyboard.down('Space'); await p.waitForTimeout(6000); await shot('chopping'); 
-  await p.waitForTimeout(13000); await p.keyboard.up('Space');
+  await p.keyboard.down('Space'); await until(() => H.work && H.work.progress > .35); await shot('chopping');
+  await low(true); await until(() => H.thing(73, 120)?.t !== 'tree'); await p.keyboard.up('Space');
   console.log('tree became:', await p.evaluate(() => H.thing(73, 120).t));
-  await hold('Split', 9000);
+  await p.waitForTimeout(1500);
+  await hold('Split', () => H.woodTotal() >= 9);
+  await low(false);
   console.log('firewood after splitting:', await p.evaluate(() => H.woodTotal()));
   // build a room piece by piece through the real tasks
   console.log(await p.evaluate(() => {
@@ -46,7 +52,7 @@ const path = require('path');
   }));
   await p.waitForTimeout(400); await shot('library');
   await p.keyboard.press('KeyR'); await p.waitForTimeout(200); await shot('books');
-  await p.locator('#menu .act', { hasText: 'Shade Tree' }).click(); await p.waitForTimeout(9000);
+  await p.locator('#menu .act', { hasText: 'Shade Tree' }).click(); await low(true); await until(() => H.knows('auto')); await low(false);
   console.log('auto book read:', await p.evaluate(() => H.knows('auto')));
   // loot every building, then drive
   console.log(await p.evaluate(() => {
@@ -59,7 +65,7 @@ const path = require('path');
     return JSON.stringify({ hot: car.hot, boxes, driving: S.driving, inv: S.inv });
   }));
   const x0 = await p.evaluate(() => [H.S.x, H.S.cars[0].fuel]);
-  await p.keyboard.down('KeyA'); await p.keyboard.down('KeyW'); await p.waitForTimeout(3000);
+  await p.keyboard.down('KeyA'); await p.keyboard.down('KeyW'); await until(() => H.S.cars[0].x < H.TOWN.x - 15);
   await shot('driving');
   await p.keyboard.up('KeyA'); await p.keyboard.up('KeyW');
   console.log('drove from x,fuel', x0, 'to', await p.evaluate(() => [H.S.x, H.S.cars[0].fuel]));

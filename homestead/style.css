@@ -48,3 +48,5 @@ kbd { font-size: 11px; opacity: .6; border: 1px solid; border-radius: 3px; paddi
   #stores { width: 160px; font-size: 11px; max-height: 34vh; }
   #log { bottom: auto; top: 250px; width: 60vw; font-size: 12px; } #tasks { bottom: 100px; width: 230px; max-height: 32vh; } nav button { padding: 6px 8px; font-size: 12px; } kbd { display: none; }
 }
+#progress { position: fixed; width: 56px; height: 8px; transform: translate(-50%, -50%); background: rgba(0,0,0,.7); border-radius: 4px; padding: 1px; pointer-events: none; }
+#progress i { display: block; height: 100%; background: #e2b14c; border-radius: 3px; }

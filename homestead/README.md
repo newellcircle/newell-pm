@@ -11,6 +11,6 @@ An off-grid survival simulator in remote northern New England. Open `index.html`
 
 `node tools/shot.js <dir>` plays in a headless browser, checks the main systems and saves screenshots.
 
-## 3D sample
+## Graphics
 
-`sample3d/` is a graphics trial using three.js: open `sample3d/index.html`. Rebuild with `npm i && npx esbuild src/main.js --bundle --minify --format=iife --outfile=sample.js`.
+The game is drawn in 3D with three.js. The source is in `gfx/`; after changing it run `npm i && npm run build`, which writes `render.bundle.js`. Press V in the game to switch quality. `sample3d/` is the earlier one-scene trial.

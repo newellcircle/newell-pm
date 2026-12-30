@@ -301,7 +301,7 @@
       return `${site.name}: ${d < 8 ? 'right here' : `${way}, ${d < 25 ? 'close by' : d < 60 ? 'a fair walk' : 'far off (follow the road)'}`}`;
     }));
     list('Planting', Object.values(H.CROPS).map(c => `${c.n}: sow ${c.months.map(i => H.MONTHS[i].slice(0, 3)).join(', ')}${c.very ? ' (shrugs off frost)' : c.hardy ? ' (takes light frost)' : ''}`));
-    list('Controls', ['WASD or arrows: walk or drive. Click: walk there.', 'Space (hold): do the chosen job. 1–8 or Tab: choose.', 'B build · C make · R books · L light · Q eat and drink', 'Click an animal to shoot it. Time runs faster while you work.']);
+    list('Controls', ['WASD or arrows: walk or drive. Click: walk there.', 'Space (hold): do the chosen job. 1–8 or Tab: choose.', 'B build · C make · R books · L light · Q eat and drink', 'Mouse wheel: zoom. V: graphics quality.', 'Click an animal to shoot it. Time runs faster while you work.']);
   }
 
   // ------------------------------------------------------------ panels
@@ -362,8 +362,10 @@
     $('continue').onclick = () => { H.load(saved); begin(); };
     for (const b of document.querySelectorAll('[data-month]')) b.onclick = () => { H.newState((Math.random() * 1e6) | 0, +b.dataset.month); begin(); H.save(); };
     $('again').onclick = () => location.reload();
-    const act = { KeyB: buildMenu, KeyC: craftMenu, KeyR: bookMenu, KeyG: guide, KeyL: () => { H.S.lightOn = !H.S.lightOn; }, KeyQ: () => { H.eat(); H.drink(); } };
-    for (const [id, code] of [['b-build', 'KeyB'], ['b-craft', 'KeyC'], ['b-books', 'KeyR'], ['b-light', 'KeyL'], ['b-meal', 'KeyQ'], ['b-guide', 'KeyG']]) $(id).onclick = e => { e.currentTarget.blur(); act[code](); refresh(); };
+    const graphics = () => { $('b-gfx').textContent = `Graphics: ${H.view.low ? 'low' : 'high'} (V)`; };
+    H.onGraphics = graphics;
+    const act = { KeyV: () => { H.view.chosen = true; H.view.setLow(!H.view.low); graphics(); }, KeyB: buildMenu, KeyC: craftMenu, KeyR: bookMenu, KeyG: guide, KeyL: () => { H.S.lightOn = !H.S.lightOn; }, KeyQ: () => { H.eat(); H.drink(); } };
+    for (const [id, code] of [['b-build', 'KeyB'], ['b-craft', 'KeyC'], ['b-books', 'KeyR'], ['b-light', 'KeyL'], ['b-meal', 'KeyQ'], ['b-guide', 'KeyG'], ['b-gfx', 'KeyV']]) $(id).onclick = e => { e.currentTarget.blur(); act[code](); refresh(); };
     const cv = $('cv');
     cv.addEventListener('pointerdown', e => click(e.offsetX, e.offsetY));
     cv.addEventListener('pointermove', e => { const [x, y] = H.toWorld(e.offsetX, e.offsetY); H.view.hover = [Math.floor(x), Math.floor(y)]; });
