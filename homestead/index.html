@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Far From the Road</title>
+<meta name="claude:search" content="Off-grid New England homestead survival game: seasons, firewood, garden, winter.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" hidden>
+  <section id="status" class="panel">
+    <div id="date"></div><div id="clock"></div><div id="tonight"></div>
+    <div id="bars"></div>
+  </section>
+  <section id="stores" class="panel">
+    <div class="row"><b>Firewood</b><span id="wood"></span></div>
+    <div class="row"><b>Food</b><span id="foodd"></span></div>
+    <div class="row"><b>Water</b><span id="waterd"></span></div>
+    <div id="inv"></div>
+  </section>
+  <div id="log"></div>
+  <nav>
+    <button id="b-here">Here <kbd>E</kbd></button>
+    <button id="b-build">Build <kbd>B</kbd></button>
+    <button id="b-craft">Make <kbd>C</kbd></button>
+    <button id="b-meal">Eat and drink</button>
+    <button id="b-eat">Auto-eat: on</button>
+    <button id="b-guide">Almanac</button>
+  </nav>
+  <div id="busy" hidden><span id="busylabel"></span><div class="track"><div id="busyfill" class="fill"></div></div></div>
+  <div id="menu" class="panel" hidden></div>
+</div>
+
+<div id="title" class="screen">
+  <div class="card">
+    <h1>Far From the Road</h1>
+    <p>Northern New England. The grid has failed, the government is gone, and nobody is coming. You walked in with a pack, a knife, a hatchet and fourteen energy bars.</p>
+    <p>Find water. Make fire. Grow, gather and put by enough to see the snow melt.</p>
+    <div class="starts">
+      <button data-month="3"><b>Arrive in April</b><small>A full growing season. The best chance.</small></button>
+      <button data-month="6"><b>Arrive in July</b><small>Berries now, winter soon.</small></button>
+      <button data-month="9"><b>Arrive in October</b><small>Hard. Winter is weeks away.</small></button>
+    </div>
+    <button id="continue" hidden>Continue your saved homestead</button>
+  </div>
+</div>
+
+<div id="death" class="screen" hidden>
+  <div class="card"><h1>The woods keep you</h1><p id="deathtext"></p><button id="again">Start again</button></div>
+</div>
+
+<script src="src/data.js"></script>
+<script src="src/sim.js"></script>
+<script src="src/render.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>
