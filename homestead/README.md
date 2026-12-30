@@ -10,3 +10,7 @@ An off-grid survival simulator in remote northern New England. Open `index.html`
 - Progress saves in the browser.
 
 `node tools/shot.js <dir>` plays in a headless browser, checks the main systems and saves screenshots.
+
+## 3D sample
+
+`sample3d/` is a graphics trial using three.js: open `sample3d/index.html`. Rebuild with `npm i && npx esbuild src/main.js --bundle --minify --format=iife --outfile=sample.js`.

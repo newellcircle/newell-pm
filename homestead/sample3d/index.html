@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Far From the Road: 3D sample</title>
+<meta name="claude:search" content="3D graphics sample: cabin in the New England woods, chopping a tree, day, night and seasons.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1210; color: #f2ead8; font: 14px/1.4 system-ui, sans-serif; }
+  canvas { display: block; touch-action: none; }
+  [hidden] { display: none !important; }
+  #bar { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: max-content; max-width: 96vw; }
+  button { font: inherit; color: inherit; background: rgba(36,52,43,.92); border: 1px solid #56705f; border-radius: 6px; padding: 8px 12px; cursor: pointer; user-select: none; touch-action: none; }
+  button.on { border-color: #ffd34d; }
+  kbd { font-size: 11px; opacity: .6; }
+  .note { position: fixed; left: 10px; top: 10px; background: rgba(14,22,17,.82); border-radius: 8px; padding: 8px 12px; max-width: min(340px, 90vw); }
+  .note b { font-family: Georgia, serif; font-size: 16px; display: block; }
+  #hint { color: #ffd97a; }
+  #loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="loading">Painting the woods…</div>
+<div class="note"><b>3D sample scene</b>WASD or click to walk. Mouse wheel to zoom.<br><span id="hint"></span></div>
+<div id="bar">
+  <button data-season="summer" data-key="Digit1">Summer <kbd>1</kbd></button>
+  <button data-season="fall" data-key="Digit2">Fall <kbd>2</kbd></button>
+  <button data-season="winter" data-key="Digit3">Winter <kbd>3</kbd></button>
+  <button data-key="KeyN">Day / night <kbd>N</kbd></button>
+  <button data-key="KeyL">Flashlight <kbd>L</kbd></button>
+  <button id="chop">Hold to chop <kbd>Space</kbd></button>
+  <button data-key="KeyT">Reset tree <kbd>T</kbd></button>
+</div>
+<script src="sample.js"></script>
+</body>
+</html>
