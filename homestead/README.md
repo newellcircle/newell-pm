@@ -2,10 +2,11 @@
 
 An off-grid survival simulator in remote northern New England. Open `index.html` in a browser.
 
-- Seasons with real monthly temperatures and daylight. One played day stands for about four calendar days.
-- Firewood by species that has to season, a frost-aware garden, foraging by month, fishing, snares, hunting, maple sap.
-- Food spoils unless dried, smoked, frozen or put in a root cellar. Scurvy and cold are as dangerous as hunger.
-- Progress saves in the browser each morning.
+- **Controls:** WASD to walk or drive, hold Space to work, B build, C make, R books, L light, Q eat and drink, G almanac.
+- Seasons with real monthly temperatures and daylight. Nights are black without a fire, flashlight, lantern or lamp.
+- A deserted town up the road: hardware store, grocery, diner, pharmacy, library, a few other shops and about thirty houses, with sparse random loot and cars you can hot-wire.
+- Library books unlock skills: seasoning wood, carpentry, solar, plumbing, venting, gardening, food preservation and more.
+- Build piece by piece: floors, walls, doors, windows, roofs, stoves, beds, pumps, sinks, solar power.
+- Progress saves in the browser.
 
-`node tools/bot.js` runs automated players through full years to check balance.
-`node tools/shot.js <dir>` plays in a headless browser and saves screenshots.
+`node tools/shot.js <dir>` plays in a headless browser, checks the main systems and saves screenshots.

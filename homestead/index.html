@@ -22,15 +22,15 @@
     <div id="inv"></div>
   </section>
   <div id="log"></div>
+  <div id="tasks"></div>
   <nav>
-    <button id="b-here">Here <kbd>E</kbd></button>
     <button id="b-build">Build <kbd>B</kbd></button>
     <button id="b-craft">Make <kbd>C</kbd></button>
-    <button id="b-meal">Eat and drink</button>
-    <button id="b-eat">Auto-eat: on</button>
-    <button id="b-guide">Almanac</button>
+    <button id="b-books">Books <kbd>R</kbd></button>
+    <button id="b-light">Light <kbd>L</kbd></button>
+    <button id="b-meal">Eat and drink <kbd>Q</kbd></button>
+    <button id="b-guide">Almanac <kbd>G</kbd></button>
   </nav>
-  <div id="busy" hidden><span id="busylabel"></span><div class="track"><div id="busyfill" class="fill"></div></div></div>
   <div id="menu" class="panel" hidden></div>
 </div>
 
@@ -38,7 +38,8 @@
   <div class="card">
     <h1>Far From the Road</h1>
     <p>Northern New England. The grid has failed, the government is gone, and nobody is coming. You walked in with a pack, a knife, a hatchet and fourteen energy bars.</p>
-    <p>Find water. Make fire. Grow, gather and put by enough to see the snow melt.</p>
+    <p>Down the road is a deserted town with a library. Find water, make fire, build a house, and put by enough to see the snow melt.</p>
+    <p><b>WASD</b> to walk · <b>hold Space</b> to work · <b>G</b> for the almanac</p>
     <div class="starts">
       <button data-month="3"><b>Arrive in April</b><small>A full growing season. The best chance.</small></button>
       <button data-month="6"><b>Arrive in July</b><small>Berries now, winter soon.</small></button>
@@ -53,7 +54,9 @@
 </div>
 
 <script src="src/data.js"></script>
+<script src="src/world.js"></script>
 <script src="src/sim.js"></script>
+<script src="src/tasks.js"></script>
 <script src="src/render.js"></script>
 <script src="src/ui.js"></script>
 </body>
