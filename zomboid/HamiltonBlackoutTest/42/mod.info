@@ -1,0 +1,4 @@
+name=Hamilton Blackout: neighbor test
+id=HamiltonBlackoutTest
+description=Test 1: one neighbor in a locked house, no zombies. Single player.
+versionMin=42.0
